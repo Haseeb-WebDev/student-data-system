@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Data Entry System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col items-center p-6">
+
+  <h1 class="text-3xl font-bold mb-6 text-blue-700">🎓 Student Data Entry System</h1>
+
+  <!-- 🧾 Add Student Form -->
+  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-lg mb-6">
+    <h2 class="text-xl font-semibold mb-4">Add New Student</h2>
+    <form id="studentForm" class="space-y-3">
+      <input type="text" id="name" placeholder="Name" class="w-full p-2 border rounded" required />
+      <input type="text" id="rollNumber" placeholder="Roll Number" class="w-full p-2 border rounded" required />
+      <input type="text" id="class" placeholder="Class" class="w-full p-2 border rounded" required />
+      <input type="number" id="marks" placeholder="Marks" class="w-full p-2 border rounded" required />
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Student</button>
+    </form>
+  </div>
+
+  <!-- 📂 Upload .txt File -->
+  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-lg mb-6">
+    <h2 class="text-xl font-semibold mb-4">Upload Student File (.txt)</h2>
+    <input type="file" id="fileInput" accept=".txt" class="w-full border p-2 rounded" />
+    <button id="uploadBtn" class="mt-3 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Upload</button>
+  </div>
+
+  <!-- 📋 Student Table -->
+  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-3xl mb-6 overflow-x-auto">
+    <h2 class="text-xl font-semibold mb-4">All Students</h2>
+    <table class="w-full text-left border">
+      <thead>
+        <tr class="bg-blue-50 border-b">
+          <th class="p-2">Name</th>
+          <th class="p-2">Roll No</th>
+          <th class="p-2">Class</th>
+          <th class="p-2">Marks</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+  <!-- 📊 Chart -->
+  <div class="bg-white p-6 rounded-2xl shadow-md w-full max-w-3xl">
+    <h2 class="text-xl font-semibold mb-4">Marks Distribution</h2>
+    <canvas id="marksChart"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
